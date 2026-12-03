@@ -1,0 +1,30 @@
+/* ===== Petshop ANIMAHTML - estilos personalizados (complementam o Bootstrap) ===== */
+:root { --petro: #0f5257; --petro-escuro: #0a3c40; --sol: #ffc857; --tinta: #1c2b2d; }
+
+body { color: var(--tinta); }
+.bg-petro { background: var(--petro); }
+.btn-sol { background: var(--sol); color: var(--tinta); font-weight: 600; border: 0; }
+.btn-sol:hover { background: #ffb81f; color: var(--tinta); }
+
+/* Link "pular para o conteúdo" (acessibilidade para leitor de tela e teclado) */
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 2000; background: #fff; padding: .5rem 1rem; }
+.skip-link:focus { left: 8px; }
+
+/* Foco sempre visível para quem navega pelo teclado */
+:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+/* Carrossel: cada slide é um bloco colorido (sem depender de imagens externas) */
+.slide { min-height: 320px; display: flex; align-items: center; justify-content: center; padding: 3rem 4rem; text-align: center; color: #fff; }
+.slide .carousel-caption { position: static; }
+.slide-1 { background: linear-gradient(135deg, #0f5257, #1b7f86); }
+.slide-2 { background: linear-gradient(135deg, #7a3b12, #a8501a); }
+.slide-3 { background: linear-gradient(135deg, #243b55, #3d5a80); }
+
+.produto-img { height: 200px; object-fit: cover; }
+.preco { font-weight: 700; font-size: 1.15rem; color: var(--petro); }
+.faixa-info { background: #e8f3f3; }
+
+@media (prefers-reduced-motion: reduce) { .carousel-item { transition: none; } }
+
+/* Botão de pausar/retomar o carrossel */
+.btn-pausa { position: absolute; top: .5rem; right: .5rem; z-index: 5; }
