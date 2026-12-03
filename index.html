@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Petshop ANIMAHTML</title>
+    <meta name="description" content="Rações, acessórios, higiene e serviços de banho e tosa com tele-busca para o seu pet.">
+    <!-- Bootstrap 5 (CSS) e estilos próprios -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/estilo.css" rel="stylesheet">
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO: menu de navegação responsivo -->
+    <header id="inicio">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-petro" aria-label="Menu principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">Petshop ANIMAHTML</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar o menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#alimentos">Alimentos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#acessorios">Acessórios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#higiene">Higiene</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                        <li class="nav-item"><a class="nav-link fw-bold" href="cadastro.html">Cadastro e agendamento</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Saudação e status da loja são preenchidos por js/main.js (funções temporais) -->
+        <div class="faixa-info py-2">
+            <div class="container d-flex flex-wrap justify-content-between gap-2">
+                <span id="saudacao"></span>
+                <span>Seg a Sáb, 8h às 18h · <span id="status-loja" class="badge"></span></span>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <!-- CARROSSEL (Bootstrap) -->
+        <section class="mb-5" aria-label="Destaques do petshop">
+            <div id="destaques" class="carousel slide" data-bs-ride="carousel" data-bs-pause="false">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#destaques" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Destaque 1"></button>
+                    <button type="button" data-bs-target="#destaques" data-bs-slide-to="1" aria-label="Destaque 2"></button>
+                    <button type="button" data-bs-target="#destaques" data-bs-slide-to="2" aria-label="Destaque 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="slide slide-1"><div class="carousel-caption">
+                            <h1 class="h2">Banho e tosa com tele-busca</h1>
+                            <p>Buscamos e devolvemos o seu pet. Você só escolhe o dia e o horário.</p>
+                            <a class="btn btn-sol" href="cadastro.html">Agendar agora</a>
+                        </div></div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="slide slide-2"><div class="carousel-caption">
+                            <h2>Rações, acessórios e higiene</h2>
+                            <p>Produtos selecionados para cães e gatos.</p>
+                            <a class="btn btn-sol" href="#alimentos">Ver produtos</a>
+                        </div></div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="slide slide-3"><div class="carousel-caption">
+                            <h2>Prefere levar o pet até nós?</h2>
+                            <p>Agende a entrega no local e seja atendido sem espera.</p>
+                            <a class="btn btn-sol" href="cadastro.html">Fazer cadastro</a>
+                        </div></div>
+                    </div>
+                </div>
+                <!-- Botão de pausa: quem usa leitor de tela ou lê devagar controla a troca automática -->
+                <button type="button" id="pausar-carrossel" class="btn btn-sm btn-light btn-pausa" aria-pressed="false">Pausar destaques</button>
+                <button class="carousel-control-prev" type="button" data-bs-target="#destaques" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Destaque anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#destaques" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Próximo destaque</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="container">
+            <h2 class="mb-4">Produtos</h2>
+
+            <!-- Cada produto guarda o preço em data-preco (pronto para cálculos em JavaScript) -->
+            <section id="alimentos" class="mb-5">
+                <h3>Alimentos</h3>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <div class="col"><article class="card h-100">
+                        <img class="card-img-top produto-img" src="img/racao-caes.jpg" data-fallback loading="lazy" width="300" height="200"
+                             alt="Tigela azul e branca cheia de ração seca para cães, vista de cima, sobre piso de madeira, com as patas de um cachorro branco ao lado">
+                        <div class="card-body">
+                            <h4 class="h5 card-title">Ração Premium para Cães</h4>
+                            <p class="card-text">Ração seca completa para cães adultos, com 15 kg de alimento rico em proteínas e nutrientes.</p>
+                            <p class="preco" data-preco="189.90">R$ 189,90</p>
+                        </div>
+                    </article></div>
+                    <div class="col"><article class="card h-100">
+                        <img class="card-img-top produto-img" src="img/catfood.jpg" data-fallback loading="lazy" width="300" height="200"
+                             alt="Um gato laranja e um gato tricolor comendo ração em potes, ao lado de dois pacotes de ração premium para gatos, em uma sala iluminada">
+                        <div class="card-body">
+                            <h4 class="h5 card-title">Ração Premium para Gatos</h4>
+                            <p class="card-text">Ração seca para gatos adultos, sabor salmão, com 10 kg e formulação completa.</p>
+                            <p class="preco" data-preco="149.90">R$ 149,90</p>
+                        </div>
+                    </article></div>
+                </div>
+            </section>
+
+            <section id="acessorios" class="mb-5">
+                <h3>Acessórios</h3>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <div class="col"><article class="card h-100">
+                        <img class="card-img-top produto-img" src="img/coleira.jpg" data-fallback loading="lazy" width="300" height="200"
+                             alt="Cachorro caramelo sorrindo com uma coleira rosa e plaquinha em formato de osso, ao lado de seis coleiras ajustáveis de cores diferentes">
+                        <div class="card-body">
+                            <h4 class="h5 card-title">Coleira Ajustável</h4>
+                            <p class="card-text">Coleira resistente com regulagem de tamanho e fecho de segurança para passeios.</p>
+                            <p class="preco" data-preco="49.90">R$ 49,90</p>
+                        </div>
+                    </article></div>
+                    <div class="col"><article class="card h-100">
+                        <img class="card-img-top produto-img" src="img/cama.jpg" data-fallback loading="lazy" width="300" height="200"
+                             alt="Cachorro marrom sentado em uma cama escura e acolchoada; abaixo dela, outras duas camas, uma azul e uma marrom">
+                        <div class="card-body">
+                            <h4 class="h5 card-title">Cama para Pets</h4>
+                            <p class="card-text">Cama macia e lavável, tamanho médio, indicada para cães e gatos de porte pequeno.</p>
+                            <p class="preco" data-preco="129.90">R$ 129,90</p>
+                        </div>
+                    </article></div>
+                </div>
+            </section>
+
+            <section id="higiene" class="mb-5">
+                <h3>Higiene</h3>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <div class="col"><article class="card h-100">
+                        <img class="card-img-top produto-img" src="img/shampoo.jpg" data-fallback loading="lazy" width="300" height="200"
+                             alt="Pessoa dando banho em um cachorro golden retriever molhado, em um banheiro claro">
+                        <div class="card-body">
+                            <h4 class="h5 card-title">Shampoo Neutro</h4>
+                            <p class="card-text">Shampoo neutro de 500 ml para cães e gatos, com fragrância suave e fórmula dermatológica.</p>
+                            <p class="preco" data-preco="39.90">R$ 39,90</p>
+                        </div>
+                    </article></div>
+                    <div class="col"><article class="card h-100">
+                        <img class="card-img-top produto-img" src="img/areia.jpg" data-fallback loading="lazy" width="300" height="200"
+                             alt="Caixa de areia rosa com areia sanitária clara e uma pá azul para limpeza, sobre uma superfície de madeira">
+                        <div class="card-body">
+                            <h4 class="h5 card-title">Areia Higiênica</h4>
+                            <p class="card-text">Areia higiênica sanitária para gatos, pacote com 4 kg e excelente absorção.</p>
+                            <p class="preco" data-preco="29.90">R$ 29,90</p>
+                        </div>
+                    </article></div>
+                </div>
+            </section>
+
+            <!-- SERVIÇOS: banho e tosa; os dois aceitam tele-busca ou entrega no local, sempre com agendamento -->
+            <section id="servicos" class="mb-5">
+                <h2 class="mb-4">Serviços</h2>
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <div class="col"><article class="card h-100"><div class="card-body">
+                        <h3 class="h4 card-title">Banho</h3>
+                        <p class="card-text">Banho completo com shampoo adequado ao tipo de pelagem e secagem.</p>
+                        <p class="preco" data-preco="60.00">A partir de R$ 60,00</p>
+                        <p class="mb-3"><strong>Tele-busca:</strong> disponível, com agendamento. Também é possível entregar o pet no local.</p>
+                        <a class="btn btn-sol" href="cadastro.html?servico=banho">Agendar banho</a>
+                    </div></article></div>
+                    <div class="col"><article class="card h-100"><div class="card-body">
+                        <h3 class="h4 card-title">Tosa</h3>
+                        <p class="card-text">Tosa higiênica ou na tesoura, conforme o porte e a raça do pet.</p>
+                        <p class="preco" data-preco="80.00">A partir de R$ 80,00</p>
+                        <p class="mb-3"><strong>Tele-busca:</strong> disponível, com agendamento. Também é possível entregar o pet no local.</p>
+                        <a class="btn btn-sol" href="cadastro.html?servico=tosa">Agendar tosa</a>
+                    </div></article></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer id="contato" class="bg-petro text-white py-4">
+        <div class="container">
+            <h2 class="h4">Contato e informações</h2>
+            <address class="mb-2">
+                Rua dos Animais, 123 - Porto Alegre/RS<br>
+                Telefone: <a class="link-light" href="tel:+555133334444">(51) 3333-4444</a><br>
+                E-mail: <a class="link-light" href="mailto:contato@animahtml.com.br">contato@animahtml.com.br</a>
+            </address>
+            <ul class="list-inline">
+                <li class="list-inline-item"><a class="link-light" href="#inicio">Voltar ao início</a></li>
+                <li class="list-inline-item"><a class="link-light" href="#alimentos">Alimentos</a></li>
+                <li class="list-inline-item"><a class="link-light" href="#acessorios">Acessórios</a></li>
+                <li class="list-inline-item"><a class="link-light" href="#higiene">Higiene</a></li>
+                <li class="list-inline-item"><a class="link-light" href="#servicos">Serviços</a></li>
+                <li class="list-inline-item"><a class="link-light" href="cadastro.html">Cadastro e agendamento</a></li>
+            </ul>
+            <p class="mb-0 small">&copy; <span class="ano-atual">2026</span> Petshop ANIMAHTML. Todos os direitos reservados.<br>
+            Projeto acadêmico de Fundamentos de Sistemas Web. Desenvolvido por Luca Canali.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
